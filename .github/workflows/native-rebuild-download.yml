@@ -36,7 +36,7 @@ jobs:
           import { execFileSync } from 'node:child_process';
           import { closeSync, lstatSync, mkdirSync, openSync, readFileSync, readSync, writeFileSync, writeSync } from 'node:fs';
           import { join, resolve } from 'node:path';
-          const expected = {"schemaVersion":1,"fileName":"road-haven-native-0.88.0-rebuild.9.apk","bytes":231855741,"sha256":"76e99e95db39b81eb178a2b557cf79a431fe2e6372c8110430625398ea431a10","applicationId":"com.roadhaven.rebuild","versionName":"0.88.0-rebuild.9","versionCode":9,"apkCertificateSha256":"7eb907b47eddb3323e42378ba9b0eb7bc2aa46553b338dc6283515b4f89bbb32","releaseTag":"native-rebuild-v0.88.0-rebuild.9","parts":[{"path":"apk-parts/road-haven-native-0.88.0-rebuild.9.apk.part-00","bytes":83886080,"sha256":"372ca761ac498f2f51c3ad3f26fd3b80653fb1d4abf7b4ea162cbd176171b09a"},{"path":"apk-parts/road-haven-native-0.88.0-rebuild.9.apk.part-01","bytes":83886080,"sha256":"51a8ec53b226ec878dafd4025d22aee024c49c7cda338dba8956fc3f05937ea6"},{"path":"apk-parts/road-haven-native-0.88.0-rebuild.9.apk.part-02","bytes":64083581,"sha256":"c024ab697177469ffb01ee3e7c45efd7562acf22687457dc31f7cdd5fc0c2e10"}]};
+          const expected = {"schemaVersion":1,"fileName":"road-haven-native-0.88.0-rebuild.15.apk","bytes":241298886,"sha256":"1aa77aa1f8a1430a6d5c4ffbe2c2c7c69779e7a39ae07fe2071a6fc3e7d71d2a","applicationId":"com.roadhaven.rebuild","versionName":"0.88.0-rebuild.15","versionCode":15,"apkCertificateSha256":"7eb907b47eddb3323e42378ba9b0eb7bc2aa46553b338dc6283515b4f89bbb32","releaseTag":"native-rebuild-v0.88.0-rebuild.15","parts":[{"path":"apk-parts/road-haven-native-0.88.0-rebuild.15.apk.part-00","bytes":83886080,"sha256":"e750abb43f3bccd8e1630bfd6d3c37addc1f0040d01c90f2ab31c0752ac99e79"},{"path":"apk-parts/road-haven-native-0.88.0-rebuild.15.apk.part-01","bytes":83886080,"sha256":"84973e5211bb2816d393d8da83a3fe6dff285e8d634352e1a9795b5e5d44e284"},{"path":"apk-parts/road-haven-native-0.88.0-rebuild.15.apk.part-02","bytes":73526726,"sha256":"a95e44e088048e8174d8fe719ac06fb683dde346a0aeff35836dc405bbd36072"}]};
           const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
           assert.match(process.env.GITHUB_SHA ?? '', /^[a-f0-9]{40}$/);
           const head = git('rev-parse', 'HEAD');
@@ -91,18 +91,18 @@ jobs:
               total += count;
             }
           } finally { closeSync(destination); }
-          assert.equal(total, 231855741);
+          assert.equal(total, 241298886);
           assert.equal(lstatSync(output).size, total);
-          assert.equal(whole.digest('hex'), '76e99e95db39b81eb178a2b557cf79a431fe2e6372c8110430625398ea431a10');
+          assert.equal(whole.digest('hex'), '1aa77aa1f8a1430a6d5c4ffbe2c2c7c69779e7a39ae07fe2071a6fc3e7d71d2a');
           writeFileSync(join(directory, 'SHA256SUMS'), `${expected.sha256}  ${expected.fileName}\n`, { flag: 'wx' });
           writeFileSync(join(directory, 'release-notes.md'), [
-            "로드헤이븐 · 0.88.0-rebuild.9",
+            "로드헤이븐 · 0.88.0-rebuild.15",
             "",
-            "새 서명으로 만든 네이티브 APK입니다. 이전 rebuild 서명키를 잃어버려 같은 앱 ID에 새 서명을 사용합니다. 확대·이동 렉 개선, 새 HUD와 메뉴 버튼, 건설 배치 복구, 측면 걷기·달리기 동작, 트럭에 다시 탈 때 쉬는 동물 때문에 이동이 멈추던 문제 수정을 포함합니다.",
+            "게임을 켤 때 새 앱 판을 스스로 받아 설치 화면을 여는 네이티브 APK입니다. 서명은 rebuild.9~14와 같아 기존 앱 위에 덮어 설치되고 마을 저장은 그대로 남습니다.",
             "",
-            "rebuild.1~8 APK가 설치돼 있다면 서명이 달라 덮어 설치할 수 없습니다. 기존 로드헤이븐을 먼저 삭제한 뒤 이번 APK를 설치하세요. 삭제하면 휴대폰 안의 마을 진행과 기기 로그인 정보가 지워지고 새로 시작합니다.",
+            "포함: 게임을 켤 때 새 게임 업데이트를 받아 바로 적용, 플레이 중 준비된 업데이트 자동 적용, 실행 로딩 화면을 마을 그림 한 장으로 정리, 퀘스트 칸 겹침 수정, 아침·저녁 화면 꾸밈, 바깥 지역과 안개.",
             "",
-            "이후 일반 게임·이미지 업데이트는 앱 안에서 내려받습니다. 준비된 업데이트는 앱을 완전히 종료한 뒤 다시 실행하거나 마을 화면의 저장 후 적용 버튼으로 적용됩니다.",
+            "rebuild.1~8 APK가 설치돼 있다면 서명이 달라 덮어 설치할 수 없습니다. 기존 로드헤이븐을 먼저 삭제한 뒤 설치하세요. 삭제하면 휴대폰 안의 마을 진행과 기기 로그인 정보가 지워집니다.",
             "",
             "Linux/JVM 검사와 APK 패키지·서명 검증 결과입니다. 실제 Android 휴대폰 설치와 성능은 아직 검증하지 않아 사전 공개로 제공합니다.",
             "",
@@ -118,28 +118,28 @@ jobs:
           GH_REPO: h0623-dev/House
         run: |
           set -euo pipefail
-          readonly tag='native-rebuild-v0.88.0-rebuild.9'
-          readonly file='road-haven-native-0.88.0-rebuild.9.apk'
+          readonly tag='native-rebuild-v0.88.0-rebuild.15'
+          readonly file='road-haven-native-0.88.0-rebuild.15.apk'
           readonly directory="$RUNNER_TEMP/native-rebuild-download"
           test "$(git ls-remote origin "refs/tags/$tag")" = ''
           test "$(git ls-remote origin refs/heads/native-rebuild-downloads | cut -f1)" = "$GITHUB_SHA"
           cd "$directory"
           sha256sum --check SHA256SUMS
           # Existing tags or releases are conflicts: never delete, overwrite or upload --clobber.
-          gh release create "$tag" "$file" SHA256SUMS --draft --prerelease --latest=false --target "$GITHUB_SHA" --title '로드헤이븐 0.88.0-rebuild.9' --notes-file release-notes.md
+          gh release create "$tag" "$file" SHA256SUMS --draft --prerelease --latest=false --target "$GITHUB_SHA" --title '로드헤이븐 0.88.0-rebuild.15' --notes-file release-notes.md
           gh release view "$tag" --json assets,isDraft,isPrerelease,targetCommitish,tagName > release-check.json
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import { readFileSync, statSync } from 'node:fs';
           const release = JSON.parse(readFileSync('release-check.json', 'utf8'));
-          assert.equal(release.tagName, 'native-rebuild-v0.88.0-rebuild.9');
+          assert.equal(release.tagName, 'native-rebuild-v0.88.0-rebuild.15');
           assert.equal(release.targetCommitish, process.env.GITHUB_SHA);
           assert.equal(release.isDraft, true); assert.equal(release.isPrerelease, true);
-          assert.deepEqual(release.assets.map(asset => asset.name).sort(), ['SHA256SUMS', 'road-haven-native-0.88.0-rebuild.9.apk']);
+          assert.deepEqual(release.assets.map(asset => asset.name).sort(), ['SHA256SUMS', 'road-haven-native-0.88.0-rebuild.15.apk']);
           for (const asset of release.assets) {
             assert.equal(asset.size, statSync(asset.name).size);
             assert.equal(asset.state, 'uploaded');
           }
           NODE
           gh release edit "$tag" --draft=false --prerelease --latest=false
-          printf '%s\n' 'APK: https://github.com/h0623-dev/House/releases/download/native-rebuild-v0.88.0-rebuild.9/road-haven-native-0.88.0-rebuild.9.apk' >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' 'APK: https://github.com/h0623-dev/House/releases/download/native-rebuild-v0.88.0-rebuild.15/road-haven-native-0.88.0-rebuild.15.apk' >> "$GITHUB_STEP_SUMMARY"

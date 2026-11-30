@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "fileName": "road-haven-native-0.88.0-rebuild.9.apk",
-  "bytes": 231855741,
-  "sha256": "76e99e95db39b81eb178a2b557cf79a431fe2e6372c8110430625398ea431a10",
+  "fileName": "road-haven-native-0.88.0-rebuild.15.apk",
+  "bytes": 241298886,
+  "sha256": "1aa77aa1f8a1430a6d5c4ffbe2c2c7c69779e7a39ae07fe2071a6fc3e7d71d2a",
   "applicationId": "com.roadhaven.rebuild",
-  "versionName": "0.88.0-rebuild.9",
-  "versionCode": 9,
+  "versionName": "0.88.0-rebuild.15",
+  "versionCode": 15,
   "apkCertificateSha256": "7eb907b47eddb3323e42378ba9b0eb7bc2aa46553b338dc6283515b4f89bbb32",
-  "releaseTag": "native-rebuild-v0.88.0-rebuild.9",
+  "releaseTag": "native-rebuild-v0.88.0-rebuild.15",
   "parts": [
     {
-      "path": "apk-parts/road-haven-native-0.88.0-rebuild.9.apk.part-00",
+      "path": "apk-parts/road-haven-native-0.88.0-rebuild.15.apk.part-00",
       "bytes": 83886080,
-      "sha256": "372ca761ac498f2f51c3ad3f26fd3b80653fb1d4abf7b4ea162cbd176171b09a"
+      "sha256": "e750abb43f3bccd8e1630bfd6d3c37addc1f0040d01c90f2ab31c0752ac99e79"
     },
     {
-      "path": "apk-parts/road-haven-native-0.88.0-rebuild.9.apk.part-01",
+      "path": "apk-parts/road-haven-native-0.88.0-rebuild.15.apk.part-01",
       "bytes": 83886080,
-      "sha256": "51a8ec53b226ec878dafd4025d22aee024c49c7cda338dba8956fc3f05937ea6"
+      "sha256": "84973e5211bb2816d393d8da83a3fe6dff285e8d634352e1a9795b5e5d44e284"
     },
     {
-      "path": "apk-parts/road-haven-native-0.88.0-rebuild.9.apk.part-02",
-      "bytes": 64083581,
-      "sha256": "c024ab697177469ffb01ee3e7c45efd7562acf22687457dc31f7cdd5fc0c2e10"
+      "path": "apk-parts/road-haven-native-0.88.0-rebuild.15.apk.part-02",
+      "bytes": 73526726,
+      "sha256": "a95e44e088048e8174d8fe719ac06fb683dde346a0aeff35836dc405bbd36072"
     }
   ]
 }
