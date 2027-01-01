@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "fileName": "road-haven-17-content-50.apk",
+  "bytes": 412510765,
+  "sha256": "02d884247ad1f8e959dad0e30c1c27c30aa9c1e72ebf7a9a76bc1faa49198891",
+  "applicationId": "com.roadhaven.rebuild",
+  "versionName": "0.88.0-content.50",
+  "versionCode": 17,
+  "apkCertificateSha256": "7eb907b47eddb3323e42378ba9b0eb7bc2aa46553b338dc6283515b4f89bbb32",
+  "releaseTag": "native-recovery-v0.88.0-content.50",
+  "parts": [
+    {
+      "path": "apk-parts/road-haven-17-content-50.apk.part-00",
+      "bytes": 83886080,
+      "sha256": "b4438a7a83822ed0f265e2716119dbbc9096fc9bbb36ea2d1bed6044ee4a927a"
+    },
+    {
+      "path": "apk-parts/road-haven-17-content-50.apk.part-01",
+      "bytes": 83886080,
+      "sha256": "b957d00eb2e4822949661f107f3918e66282657711584c28b3fd0c687598ea41"
+    },
+    {
+      "path": "apk-parts/road-haven-17-content-50.apk.part-02",
+      "bytes": 83886080,
+      "sha256": "b6e189487da98f6eefb8a65e82c6ee87a48d3ef66adf4ab824d51ee69cb31eac"
+    },
+    {
+      "path": "apk-parts/road-haven-17-content-50.apk.part-03",
+      "bytes": 83886080,
+      "sha256": "c9d7d4f8edfd53f1c5baa4a427d511fb25e2284cbd78f899b5e5bb53a4c041ca"
+    },
+    {
+      "path": "apk-parts/road-haven-17-content-50.apk.part-04",
+      "bytes": 76966445,
+      "sha256": "b7cffb73fb245d284d1bfcccef534ca0df1b9f46176f0bd03bc02b1882a309f4"
+    }
+  ]
+}
